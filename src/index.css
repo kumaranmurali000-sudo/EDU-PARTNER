@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+:root {
+  --surface: #FFFFFF;
+  --bg: #F8F5FF;
+  --ink: #27213D;
+  --ink-muted: #625B78;
+  --border: #E5DDF9;
+  --brand: #7C5CD6;
+  --brand-soft: #F1ECFE;
+}
+
+.dark {
+  --surface: #312E4A;
+  --bg: #26243A;
+  --ink: #F3F0FF;
+  --ink-muted: #C2BCDA;
+  --border: #464166;
+  --brand: #BBA7FF;
+  --brand-soft: #3B3757;
+}
+
+@theme {
+  --color-surface: var(--surface);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-tile-lavender: #EDE9FE;
+  --color-tile-pink: #FCE7F3;
+  --color-tile-mint: #DCFCE7;
+  --color-tile-peach: #FFEDD5;
+  --color-tile-sky: #E0F2FE;
+  --color-on-tile: #27213D;
+
+  --color-light-primary: #7C5CD6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-accent: #C4B5FD;
+  --color-light-on-primary-accent: #27213D;
+  --color-light-secondary: #2563EB;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-background: #F8F5FF;
+  --color-light-on-background: #27213D;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #27213D;
+  --color-light-surface-subtle: #F1ECFE;
+  --color-light-on-surface-subtle: #27213D;
+  --color-light-muted: #625B78;
+  --color-light-border: #E5DDF9;
+  --color-light-success: #15803D;
+  --color-light-on-success: #FFFFFF;
+  --color-light-warning: #B45309;
+  --color-light-on-warning: #FFFFFF;
+  --color-light-danger: #B91C1C;
+  --color-light-on-danger: #FFFFFF;
+
+  --color-dark-primary: #BBA7FF;
+  --color-dark-on-primary: #221F36;
+  --color-dark-primary-accent: #6D5FA8;
+  --color-dark-on-primary-accent: #F3F0FF;
+  --color-dark-secondary: #93C5FD;
+  --color-dark-on-secondary: #1E293B;
+  --color-dark-background: #26243A;
+  --color-dark-on-background: #F3F0FF;
+  --color-dark-surface: #312E4A;
+  --color-dark-on-surface: #F3F0FF;
+  --color-dark-surface-subtle: #3B3757;
+  --color-dark-on-surface-subtle: #F3F0FF;
+  --color-dark-muted: #C2BCDA;
+  --color-dark-border: #464166;
+  --color-dark-success: #6EE7A0;
+  --color-dark-on-success: #0F291A;
+  --color-dark-warning: #FCD34D;
+  --color-dark-on-warning: #2D2106;
+  --color-dark-danger: #FCA5A5;
+  --color-dark-on-danger: #3B0A0A;
+
+  --radius-sm: 8px;
+  --radius-input: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-base: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  --font-display: "Sora", "Noto Sans Tamil", sans-serif;
+  --font-headline: "Sora", "Noto Sans Tamil", sans-serif;
+  --font-title: "Sora", "Noto Sans Tamil", sans-serif;
+  --font-body: "Inter", "Noto Sans Tamil", sans-serif;
+  --font-label: "Inter", "Noto Sans Tamil", sans-serif;
+
+  --text-display-lg: 32px;
+  --text-display-lg--line-height: 40px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Prevent custom --spacing-* tokens from overriding container max-w-* widths in Tailwind v4 */
+@layer utilities {
+  .max-w-xs { max-width: 20rem; }
+  .max-w-sm { max-width: 24rem; }
+  .max-w-md { max-width: 28rem; }
+  .max-w-lg { max-width: 32rem; }
+  .max-w-xl { max-width: 36rem; }
+  .max-w-2xl { max-width: 42rem; }
+  .max-w-3xl { max-width: 48rem; }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@keyframes breathPulse {
+  0%, 100% { transform: scale(0.88); opacity: 0.85; }
+  33% { transform: scale(1.16); opacity: 1; }
+  66% { transform: scale(1.16); opacity: 0.95; }
+}
+
+.breath-circle-active {
+  animation: breathPulse 12s ease-in-out infinite;
+}
+
+@keyframes voiceWave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes careerFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes careerFloatAlt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+@keyframes careerFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes careerShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.career-float {
+  animation: careerFloat 4.2s ease-in-out infinite;
+}
+
+.career-float-slow {
+  animation: careerFloatAlt 5.4s ease-in-out infinite;
+}
+
+.career-float-delay {
+  animation: careerFloat 4.8s ease-in-out 0.9s infinite;
+}
+
+.career-fade-up {
+  animation: careerFadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.career-progress-shimmer {
+  background: linear-gradient(90deg, #7C5CD6 0%, #BBA7FF 45%, #2563EB 70%, #7C5CD6 100%);
+  background-size: 220% 100%;
+  animation: careerShimmer 4.5s linear infinite;
+}

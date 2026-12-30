@@ -1,0 +1,6 @@
+{
+  "name": "EduPredict AI 3.0",
+  "description": "Calm, bilingual academic companion for GPA insights, AI tutoring, study planning, placement readiness, and campus dashboards.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

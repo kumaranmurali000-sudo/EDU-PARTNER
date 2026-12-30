@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard — EduPredict AI 3.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tile-lavender': '#EDE9FE',
+        'tile-pink': '#FCE7F3',
+        'tile-mint': '#DCFCE7',
+        'tile-peach': '#FFEDD5',
+        'tile-sky': '#E0F2FE',
+        'on-tile': '#27213D',
+        'light-primary': '#7C5CD6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-accent': '#C4B5FD',
+        'light-on-primary-accent': '#27213D',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F5FF',
+        'light-on-background': '#27213D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#27213D',
+        'light-surface-subtle': '#F1ECFE',
+        'light-on-surface-subtle': '#27213D',
+        'light-muted': '#625B78',
+        'light-border': '#E5DDF9',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#B91C1C',
+        'light-on-danger': '#FFFFFF',
+        'dark-primary': '#BBA7FF',
+        'dark-on-primary': '#221F36',
+        'dark-primary-accent': '#6D5FA8',
+        'dark-on-primary-accent': '#F3F0FF',
+        'dark-secondary': '#93C5FD',
+        'dark-on-secondary': '#1E293B',
+        'dark-background': '#26243A',
+        'dark-on-background': '#F3F0FF',
+        'dark-surface': '#312E4A',
+        'dark-on-surface': '#F3F0FF',
+        'dark-surface-subtle': '#3B3757',
+        'dark-on-surface-subtle': '#F3F0FF',
+        'dark-muted': '#C2BCDA',
+        'dark-border': '#464166',
+        'dark-success': '#6EE7A0',
+        'dark-on-success': '#0F291A',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#2D2106',
+        'dark-danger': '#FCA5A5',
+        'dark-on-danger': '#3B0A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'input': '12px',
+        'lg': '16px',
+        'card': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Collapsible 260px Sidebar (Shell Parity) -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 min-h-screen bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border p-lg justify-between gap-xl">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-sm px-xs">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">EduPredict AI</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">v3.0 • DEMO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (Faculty Overview Active) -->
+        <nav aria-label="Faculty navigation" class="flex flex-col gap-xs">
+          <a href="#faculty-overview" aria-current="page" class="flex items-center gap-md px-base py-md rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Faculty Overview</span>
+          </a>
+          <a href="#cohort-radar" class="flex items-center gap-md px-base py-md rounded-full text-light-muted dark:text-dark-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Cohort Radar</span>
+          </a>
+          <a href="../qr-attendance/QRAttendance.html" class="flex items-center gap-md px-base py-md rounded-full text-light-muted dark:text-dark-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg">Live QR Session</span>
+          </a>
+          <a href="../test-run-results/TestRunResults.html" class="flex items-center gap-md px-base py-md rounded-full text-light-muted dark:text-dark-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Mock Analytics</span>
+          </a>
+          <a href="../ai-tutor-chat/AITutorChat.html" class="flex items-center gap-md px-base py-md rounded-full text-light-muted dark:text-dark-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Syllabus &amp; PDFs</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-md px-base py-md rounded-full text-light-muted dark:text-dark-muted hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Student View</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="rounded-card bg-light-surface-subtle dark:bg-dark-surface-subtle p-base flex flex-col gap-xs border border-light-border dark:border-dark-border">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Faculty Portal • CSE Dept</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">Predict. Learn. Improve. Achieve.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- 64px Glass Top Bar (Shell Parity) -->
+      <header class="sticky top-0 z-30 h-16 bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-md border-b border-light-border dark:border-dark-border px-xl flex items-center justify-between gap-base">
+        <div class="flex items-center gap-md flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-light-muted dark:text-dark-muted pointer-events-none">search</span>
+            <input type="search" placeholder="Search students, cohorts, or topics... (Ctrl+K)" aria-label="Global search" class="w-full rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface placeholder:text-light-muted dark:placeholder:text-dark-muted pl-2xl pr-md py-sm font-body text-body-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <!-- Language Toggle -->
+          <button id="lang-toggle" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle border border-light-border dark:border-dark-border font-label text-label-sm hover:bg-light-primary-accent dark:hover:bg-dark-primary-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-sm">EN / தமிழ்</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" id="theme-icon" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- Notifications -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+
+          <!-- Faculty Profile -->
+          <div class="flex items-center gap-sm pl-sm border-l border-light-border dark:border-dark-border">
+            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm shrink-0">RN</div>
+            <div class="hidden md:flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Dr. Ramesh N.</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">CSE • Faculty</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Faculty Content -->
+      <main class="flex-1 p-xl max-w-[1440px] w-full mx-auto flex flex-col gap-xl pb-3xl lg:pb-xl">
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-base">
+          <div class="flex flex-col gap-xs">
+            <h1 id="page-title" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-background dark:text-dark-on-background">Faculty Dashboard</h1>
+            <p id="page-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">Cohort performance, early-support alerts &amp; live QR attendance • DEMO</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs whitespace-nowrap px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle border border-light-border dark:border-dark-border font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-sm">CS301 • Data Structures (Sec A)</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- 4 Pastel KPI Tiles -->
+        <section aria-label="Cohort metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="kpi" class="rounded-card bg-tile-lavender text-on-tile p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Cohort Size</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            </div>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums">64</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Sem 6 • Section A</span>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="kpi" class="rounded-card bg-tile-mint text-on-tile p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Avg Predicted GPA</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+            </div>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums">8.12</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">+0.34 vs Mid-Sem (AI Est.)</span>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="kpi" class="rounded-card bg-tile-sky text-on-tile p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Today's QR Check-In</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            </div>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums">59 / 64</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">92.2% checked in</span>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="kpi" class="rounded-card bg-tile-peach text-on-tile p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus Support</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            </div>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums">5</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Students flagged for check-in</span>
+          </article>
+        </section>
+
+        <!-- Main 12-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Left 7 Columns: Student Support Radar & AI Insight -->
+          <div class="lg:col-span-7 flex flex-col gap-xl">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border p-xl shadow-sm flex flex-col gap-base">
+              <header class="flex flex-wrap items-center justify-between gap-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Cohort Support Radar</h2>
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-filter="all" class="filter-btn whitespace-nowrap px-md py-xs rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">All</button>
+                  <button type="button" data-filter="focus" class="filter-btn whitespace-nowrap px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle border border-light-border dark:border-dark-border font-label text-label-sm">Focus Area</button>
+                </div>
+              </header>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-border dark:border-dark-border text-light-muted dark:text-dark-muted font-label text-label-sm">
+                      <th class="py-sm pr-md">Student</th>
+                      <th class="py-sm pr-md">Pred. GPA</th>
+                      <th class="hidden sm:table-cell py-sm pr-md">Attendance</th>
+                      <th class="py-sm text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cohort-tbody" class="divide-y divide-light-border dark:divide-dark-border font-body text-body-md">
+                    <tr data-status="focus">
+                      <td class="py-md pr-md">
+                        <div class="flex flex-col">
+                          <span class="font-label text-label-lg">Karthik S.</span>
+                          <span class="font-body text-body-sm text-light-muted dark:text-dark-muted">21CSE019</span>
+                        </div>
+                      </td>
+                      <td class="py-md pr-md tabular-nums">6.85</td>
+                      <td class="hidden sm:table-cell py-md pr-md tabular-nums">76%</td>
+                      <td class="py-md text-right">
+                        <span class="inline-flex items-center gap-xs whitespace-nowrap px-sm py-xs rounded-full bg-light-warning text-light-on-warning dark:bg-dark-warning dark:text-dark-on-warning font-label text-label-sm">
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                          <span>Focus Area</span>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-status="focus">
+                      <td class="py-md pr-md">
+                        <div class="flex flex-col">
+                          <span class="font-label text-label-lg">Meenakshi R.</span>
+                          <span class="font-body text-body-sm text-light-muted dark:text-dark-muted">21CSE034</span>
+                        </div>
+                      </td>
+                      <td class="py-md pr-md tabular-nums">7.05</td>
+                      <td class="hidden sm:table-cell py-md pr-md tabular-nums">78%</td>
+                      <td class="py-md text-right">
+                        <span class="inline-flex items-center gap-xs whitespace-nowrap px-sm py-xs rounded-full bg-light-warning text-light-on-warning dark:bg-dark-warning dark:text-dark-on-warning font-label text-label-sm">
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                          <span>Focus Area</span>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-status="track">
+                      <td class="py-md pr-md">
+                        <div class="flex flex-col">
+                          <span class="font-label text-label-lg">Ananya K.</span>
+                          <span class="font-body text-body-sm text-light-muted dark:text-dark-muted">21CSE048</span>
+                        </div>
+                      </td>
+                      <td class="py-md pr-md tabular-nums">8.92</td>
+                      <td class="hidden sm:table-cell py-md pr-md tabular-nums">95%</td>
+                      <td class="py-md text-right">
+                        <span class="inline-flex items-center gap-xs whitespace-nowrap px-sm py-xs rounded-full bg-light-success text-light-on-success dark:bg-dark-success dark:text-dark-on-success font-label text-label-sm">
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                          <span>On Track</span>
+                        </span>
+                      </td>
+                    </tr>
+                    <tr data-status="track">
+                      <td class="py-md pr-md">
+                        <div class="flex flex-col">
+                          <span class="font-label text-label-lg">Vikram P.</span>
+                          <span class="font-body text-body-sm text-light-muted dark:text-dark-muted">21CSE052</span>
+                        </div>
+                      </td>
+                      <td class="py-md pr-md tabular-nums">8.45</td>
+                      <td class="hidden sm:table-cell py-md pr-md tabular-nums">91%</td>
+                      <td class="py-md text-right">
+                        <span class="inline-flex items-center gap-xs whitespace-nowrap px-sm py-xs rounded-full bg-light-success text-light-on-success dark:bg-dark-success dark:text-dark-on-success font-label text-label-sm">
+                          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                          <span>On Track</span>
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- AI Cohort Insight -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle border border-light-border dark:border-dark-border p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-base">
+              <div class="flex items-start gap-md">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="title-md" class="font-title text-title-md">AI Cohort Insight</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm">AI-Generated</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                    38% of Section A missed Q7 (Bellman-Ford negative-cycle detection) in Mock Run #4. A 10-minute recap is recommended. <em>Estimate, not a guarantee.</em>
+                  </p>
+                </div>
+              </div>
+              <button id="send-recap-btn" type="button" class="inline-flex items-center justify-center gap-xs whitespace-nowrap px-lg py-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 shrink-0 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span>Send Recap Note</span>
+              </button>
+            </article>
+          </div>
+
+          <!-- Right 5 Columns: Live QR Session & Topic Mastery -->
+          <div class="lg:col-span-5 flex flex-col gap-xl">
+            <!-- Live QR Broadcast -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-card bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border p-xl shadow-sm flex flex-col gap-base">
+              <header class="flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Projector QR</h2>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">LH-204 • Active for 04:12</span>
+                </div>
+                <span class="inline-flex items-center gap-xs whitespace-nowrap px-md py-xs rounded-full bg-light-success text-light-on-success dark:bg-dark-success dark:text-dark-on-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sensors</span>
+                  <span>Broadcasting</span>
+                </span>
+              </header>
+
+              <div class="rounded-card bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border p-lg flex items-center justify-between gap-base">
+                <div class="w-24 h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[64px] text-light-primary dark:text-dark-primary" aria-hidden="true">qr_code_2</span>
+                </div>
+                <div class="flex flex-col gap-xs flex-1 min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">6-Digit Backup Code</span>
+                  <span id="qr-code-text" data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">482910</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">59 / 64 students checked in</span>
+                </div>
+              </div>
+
+              <button id="rotate-qr-btn" type="button" class="w-full inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle border border-light-border dark:border-dark-border font-label text-label-lg hover:bg-light-primary-accent dark:hover:bg-dark-primary-accent transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span>Rotate QR Code</span>
+              </button>
+            </article>
+
+            <!-- Topic Mastery Breakdown -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-card bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border p-xl shadow-sm flex flex-col gap-base">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Unit Mastery</h2>
+              <div class="flex flex-col gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex justify-between font-label text-label-sm">
+                    <span>Unit 1 • Hashing &amp; Heaps</span>
+                    <span class="tabular-nums">91%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle overflow-hidden">
+                    <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 91%"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex justify-between font-label text-label-sm">
+                    <span>Unit 2 • Trees &amp; Tries</span>
+                    <span class="tabular-nums">88%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle overflow-hidden">
+                    <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 88%"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex justify-between font-label text-label-sm">
+                    <span>Unit 3 • Shortest Paths</span>
+                    <span class="tabular-nums">62%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle overflow-hidden">
+                    <div class="h-full rounded-full bg-light-warning dark:bg-dark-warning" style="width: 62%"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (<1024px) -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border-t border-light-border dark:border-dark-border px-base py-sm flex items-center justify-around">
+      <a href="#faculty-overview" aria-current="page" class="flex flex-col items-center gap-xs text-light-primary dark:text-dark-primary font-label text-label-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+        <span>Faculty</span>
+      </a>
+      <a href="../qr-attendance/QRAttendance.html" class="flex flex-col items-center gap-xs text-light-muted dark:text-dark-muted font-label text-label-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+        <span>QR</span>
+      </a>
+      <a href="../test-run-results/TestRunResults.html" class="flex flex-col items-center gap-xs text-light-muted dark:text-dark-muted font-label text-label-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+        <span>Mocks</span>
+      </a>
+      <a href="../student-dashboard/StudentDashboard.html" class="flex flex-col items-center gap-xs text-light-muted dark:text-dark-muted font-label text-label-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">school</span>
+        <span>Student</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const langBtn = document.getElementById('lang-toggle');
+      const pageTitle = document.getElementById('page-title');
+      const pageSubtitle = document.getElementById('page-subtitle');
+      const rotateBtn = document.getElementById('rotate-qr-btn');
+      const qrCodeText = document.getElementById('qr-code-text');
+      const sendRecapBtn = document.getElementById('send-recap-btn');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const rows = document.querySelectorAll('#cohort-tbody tr');
+      let isTamil = false;
+
+      if (rotateBtn && qrCodeText) {
+        rotateBtn.addEventListener('click', function () {
+          const next = Math.floor(100000 + Math.random() * 900000);
+          qrCodeText.textContent = String(next);
+        });
+      }
+
+      if (sendRecapBtn) {
+        sendRecapBtn.addEventListener('click', function () {
+          sendRecapBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span><span>Recap Sent</span>';
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          rows.forEach(function (row) {
+            if (target === 'all' || row.getAttribute('data-status') === target) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          const isDark = html.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          isTamil = !isTamil;
+          if (isTamil) {
+            pageTitle.textContent = 'ஆசிரியர் முகப்பு';
+            pageSubtitle.textContent = 'வகுப்பு செயல்திறன், AI உதவி எச்சரிக்கைகள் & நேரடி QR வருகை • DEMO';
+          } else {
+            pageTitle.textContent = 'Faculty Dashboard';
+            pageSubtitle.textContent = 'Cohort performance, early-support alerts & live QR attendance • DEMO';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
